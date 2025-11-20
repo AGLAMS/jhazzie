@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+
+  <!-- Romantic Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe5ec, #fad2e1);
+      text-align: center;
+      color: #333;
+    }
+
+    header {
+      padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 50px;
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    /* Album Buttons */
+    .album-buttons {
+      margin: 20px 0;
+    }
+
+    .album-buttons button {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .album-buttons button:hover {
+      background: #d62828;
+    }
+
+    /* Album Sections */
+    .album {
+      display: none;
+      max-width: 500px;
+      margin: 20px auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+      background: #fff;
+    }
+
+    .slides {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .slides img {
+      width: 100%;
+      flex-shrink: 0;
+      border-radius: 15px;
+      scroll-snap-align: center;
+      transition: transform 0.3s;
+    }
+
+    .slides img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Notes / Feelings */
+    .note {
+      margin: 30px auto;
+      max-width: 500px;
+      background: #fff0f3;
+      padding: 20px;
+      border-radius: 15px;
+      font-size: 18px;
+      font-style: italic;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+      white-space: pre-line; /* keeps line breaks */
+    }
+
+    /* Music */
+    audio {
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>For My Special One ❤️</h1>
+    <p>Every moment with you is magical ✨</p>
+  </header>
+
+  <!-- Album Buttons -->
+  <div class="album-buttons">
+    <button onclick="showAlbum('date')"> our little dates</button>
+    <button onclick="showAlbum('trips')">️Baby pics</button>
+    <button onclick="showAlbum('random')">💖 hHER GORGEOUSNESS</button>
+    <button onclick="showAlbum('feelings')">💌 My Feelings</button>
+  </div>
+
+  <!-- Album 1: Good Shepherd -->
+  <div class="album" id="date">
+    <div class="slides">
+      <img src="date1.jpg" alt="First Date 1">
+      <img src="date2.jpg" alt="First Date 2">
+      <img src="date3.jpg" alt="First Date 3">
+    </div>
+  </div>
+
+  <!-- Album 2: HER -->
+  <div class="album" id="trips">
+    <div class="slides">
+      <img src="trip1.jpg" alt="Trip 1">
+      <img src="trip2.jpg" alt="Trip 2">
+      <img src="trip3.jpg" alt="Trip 3">
+      <img src="trip4.jpg" alt="Trip 4">
+      <img src="trip5.jpg" alt="Trip 5">
+      <img src="trip6.jpg" alt="Trip 6">
+    </div>
+  </div>
+
+  <!-- Album 3: Random Moments -->
+  <div class="album" id="random">
+    <div class="slides">
+      <img src="random1.jpg" alt="Random 1">
+      <img src="random2.jpg" alt="Random 2">
+      <img src="random3.jpg" alt="Random 3">
+      <img src="random4.jpg" alt="Random 4">
+      <img src="random5.jpg" alt="Random 5">
+      <img src="random6.jpg" alt="Random 6">
+    </div>
+  </div>
+
+  <!-- Album 4: My Feelings -->
+  <div class="album" id="feelings">
+    <div class="note">
+      Muff i made this by phone since the day i called you muff again.  
+      Hehe im gonna give you a book that makes you feel and makes you know what you deserve and more. Hehe.  
+      Ill update this regularly  
+      -Aug 7  
+
+      Hii muff im back hehe this is our good shepherd trip huhu you look absolutely fabulous here soo im just gonna put it hehe  
+      -Aug 14  
+
+      You absolutely look drop down gorgeous on everything you wear muffyy huhu im literally soo in loveee with you!!!!!!  
+      -Aug 19  
+
+      -TBA-
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio controls autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+    Your browser does not support the audio tag.
+  </audio>
+
+  <footer>
+    <p>Made with ❤️ just for you.</p>
+    <p>-ELLIE-</p>
+  </footer>
+
+  <script>
+    function showAlbum(id) {
+      // Hide all albums
+      let albums = document.querySelectorAll('.album');
+      albums.forEach(album => album.style.display = 'none');
+
+      // Show selected album
+      document.getElementById(id).style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -1,19 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>For You ❤️</title>
-
-  <!-- Romantic Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
-
-  <style>
+  <title>For You ❤️</title>  <!-- Romantic Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">  <style>
     body {
       margin: 0;
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #ffe5ec, #fad2e1);
+      background: linear-gradient(135deg, #ffe0e9, #ffc2d1, #ffd6e0);
       text-align: center;
       color: #333;
+      opacity: 0;
+      animation: fadeIn 1.5s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
     }
 
     header {
@@ -25,42 +25,67 @@
       font-size: 50px;
       color: #e63946;
       margin-bottom: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     p {
       font-size: 18px;
     }
 
-    /* Album Buttons */
+    /* Buttons */
     .album-buttons {
       margin: 20px 0;
     }
 
     .album-buttons button {
-      background: #e63946;
+      background: linear-gradient(135deg, #ffadc9, #ff7aa2);
       color: white;
       border: none;
-      padding: 10px 20px;
+      padding: 12px 25px;
       margin: 5px;
-      border-radius: 20px;
+      border-radius: 30px;
       font-size: 16px;
       cursor: pointer;
-      transition: 0.3s;
+      transition: 0.3s ease;
+      font-weight: 500;
+      box-shadow: 0 3px 10px rgba(255,105,135,0.4);
     }
 
     .album-buttons button:hover {
-      background: #d62828;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255,105,135,0.5);
     }
 
-    /* Album Sections */
+    /* Albums */
     .album {
       display: none;
       max-width: 500px;
-      margin: 20px auto;
+      margin: 35px auto;
       border-radius: 15px;
       overflow: hidden;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
       background: #fff;
+
+      border: 3px solid transparent;
+      background-clip: padding-box, border-box;
+      background-image:
+        linear-gradient(#fff, #fff),
+        linear-gradient(135deg, #ff8fa3, #ffb3c1);
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+
+      opacity: 0;
+      transform: scale(0.95);
+      transition: 0.4s ease;
+    }
+
+    .album.show {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .slides {
@@ -70,130 +95,137 @@
       -webkit-overflow-scrolling: touch;
     }
 
+    /* Fixed image stretching + animations */
     .slides img {
       width: 100%;
+      height: 400px;
+      object-fit: cover;
       flex-shrink: 0;
       border-radius: 15px;
       scroll-snap-align: center;
-      transition: transform 0.3s;
+
+      box-shadow: 0 8px 20px rgba(237, 41, 90, 0.25);
+      transition: 0.4s ease;
+
+      opacity: 0;
+      animation: fadeSlideIn 0.7s ease forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateX(25px); }
+      100% { opacity: 1; transform: translateX(0); }
     }
 
     .slides img:hover {
-      transform: scale(1.05);
+      transform: scale(1.08) rotate(1deg);
+      box-shadow: 0 12px 25px rgba(180, 0, 50, 0.35);
     }
 
-    /* Notes / Feelings */
+    /* Notes */
     .note {
       margin: 30px auto;
       max-width: 500px;
-      background: #fff0f3;
+      background: #fff9fb;
       padding: 20px;
       border-radius: 15px;
-      font-size: 18px;
+      border-left: 4px solid #ff5c8a;
+      font-size: 19px;
       font-style: italic;
+      line-height: 1.7;
       box-shadow: 0 4px 10px rgba(0,0,0,0.1);
       text-align: left;
-      white-space: pre-line; /* keeps line breaks */
-    }
-
-    /* Music */
-    audio {
-      margin-top: 20px;
-      border-radius: 10px;
+      white-space: pre-line;
     }
 
     footer {
-      margin-top: 40px;
-      font-size: 14px;
-      color: #555;
+      margin-top: 50px;
+      font-size: 18px;
+      color: #e63946;
+      font-family: 'Great Vibes', cursive;
     }
-  </style>
-</head>
-<body>
-  <header>
+
+    /* Floating Hearts */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: #ff5e78;
+      font-size: 20px;
+      animation: floatUp 5s linear infinite;
+      opacity: 0.8;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-120vh) translateX(20px); opacity: 0; }
+    }
+  </style></head><body>  <!-- Floating Hearts Script -->  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 500);
+  </script>  <header>
     <h1>For My Special One ❤️</h1>
     <p>Every moment with you is magical ✨</p>
-  </header>
-
-  <!-- Album Buttons -->
-  <div class="album-buttons">
-    <button onclick="showAlbum('date')"> our little dates</button>
-    <button onclick="showAlbum('trips')">️Baby pics</button>
-    <button onclick="showAlbum('random')">💖 hHER GORGEOUSNESS</button>
-    <button onclick="showAlbum('feelings')">💌 My Feelings</button>
-  </div>
-
-  <!-- Album 1: Good Shepherd -->
-  <div class="album" id="date">
+  </header>  <!-- Album Buttons -->  <div class="album-buttons">
+    <button onclick="showAlbum('date')">Our Little Dates</button>
+    <button onclick="showAlbum('trips')">Baby Pics</button>
+    <button onclick="showAlbum('random')">Her Gorgeousness 💖</button>
+    <button onclick="showAlbum('feelings')">My Feelings 💌</button>
+  </div>  <!-- Album 1 -->  <div class="album" id="date">
     <div class="slides">
-      <img src="date1.jpg" alt="First Date 1">
-      <img src="date2.jpg" alt="First Date 2">
-      <img src="date3.jpg" alt="First Date 3">
+      <img src="date1.jpg">
+      <img src="date2.jpg">
+      <img src="date3.jpg">
     </div>
-  </div>
-
-  <!-- Album 2: HER -->
-  <div class="album" id="trips">
+  </div>  <!-- Album 2 -->  <div class="album" id="trips">
     <div class="slides">
-      <img src="trip1.jpg" alt="Trip 1">
-      <img src="trip2.jpg" alt="Trip 2">
-      <img src="trip3.jpg" alt="Trip 3">
-      <img src="trip4.jpg" alt="Trip 4">
-      <img src="trip5.jpg" alt="Trip 5">
-      <img src="trip6.jpg" alt="Trip 6">
+      <img src="trip1.jpg">
+      <img src="trip2.jpg">
+      <img src="trip3.jpg">
+      <img src="trip4.jpg">
+      <img src="trip5.jpg">
+      <img src="trip6.jpg">
     </div>
-  </div>
-
-  <!-- Album 3: Random Moments -->
-  <div class="album" id="random">
+  </div>  <!-- Album 3 -->  <div class="album" id="random">
     <div class="slides">
-      <img src="random1.jpg" alt="Random 1">
-      <img src="random2.jpg" alt="Random 2">
-      <img src="random3.jpg" alt="Random 3">
-      <img src="random4.jpg" alt="Random 4">
-      <img src="random5.jpg" alt="Random 5">
-      <img src="random6.jpg" alt="Random 6">
+      <img src="random1.jpg">
+      <img src="random2.jpg">
+      <img src="random3.jpg">
+      <img src="random4.jpg">
+      <img src="random5.jpg">
+      <img src="random6.jpg">
     </div>
-  </div>
-
-  <!-- Album 4: My Feelings -->
-  <div class="album" id="feelings">
+  </div>  <!-- Album 4 -->  <div class="album" id="feelings">
     <div class="note">
-      Muff i made this by phone since the day i called you muff again.  
-      Hehe im gonna give you a book that makes you feel and makes you know what you deserve and more. Hehe.  
-      Ill update this regularly  
-      -Aug 7  
-
-      Hii muff im back hehe this is our good shepherd trip huhu you look absolutely fabulous here soo im just gonna put it hehe  
-      -Aug 14  
-
-      You absolutely look drop down gorgeous on everything you wear muffyy huhu im literally soo in loveee with you!!!!!!  
-      -Aug 19  
-
       -TBA-
     </div>
-  </div>
-
-  <!-- Background Music -->
-  <audio controls autoplay loop>
+  </div>  <!-- Background Music -->  <audio controls autoplay loop>
     <source src="song.mp3" type="audio/mpeg">
-    Your browser does not support the audio tag.
-  </audio>
-
-  <footer>
-    <p>Made with ❤️ just for you.</p>
-    <p>-ELLIE-</p>
-  </footer>
-
-  <script>
+  </audio>  <footer>
+    Made with ❤️ just for you.  
+    <br> -ELLIE-
+  </footer>  <script>
     function showAlbum(id) {
-      // Hide all albums
       let albums = document.querySelectorAll('.album');
-      albums.forEach(album => album.style.display = 'none');
+      albums.forEach(album => {
+        album.style.display = 'none';
+        album.classList.remove('show');
+      });
 
-      // Show selected album
-      document.getElementById(id).style.display = 'block';
+      let openAlbum = document.getElementById(id);
+      openAlbum.style.display = 'block';
+
+      setTimeout(() => {
+        openAlbum.classList.add('show');
+      }, 10);
     }
-  </script>
-</body>
+  </script></body>
 </html>
